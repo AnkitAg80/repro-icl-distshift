@@ -1,0 +1,58 @@
+config: /tmpdir/naim/in-context-learning/src/conf/polynomial_regression.yaml
+inherit:
+- /tmpdir/naim/in-context-learning/src/conf/base.yaml
+- /tmpdir/naim/in-context-learning/src/conf/models/s12l_8ah.yaml
+- /tmpdir/naim/in-context-learning/src/conf/bigaussian_distribution.yaml
+model:
+  family: gpt2
+  n_dims: 1
+  n_embd: 256
+  n_head: 8
+  n_layer: 12
+  n_positions: 256
+out_dir: models/polynomial_regression/1d_standard256_12l_8ah_deg_3_11-23_21-41
+test_run: false
+training:
+  batch_size: 64
+  curriculum:
+    dims:
+      end: 1
+      inc: 1
+      interval: 2000
+      start: 1
+    points:
+      end: 41
+      inc: 2
+      interval: 2000
+      start: 11
+    polynomial_degree:
+      end: 3
+      inc: 1
+      interval: 5000
+      start: 3
+  data: bigaussian
+  data_kwargs:
+    bias1: 0.0
+    bias2: 0.0
+    scale1: 1.0
+    scale2: 1.0
+  keep_every_steps: 100000
+  learning_rate: 0.0001
+  num_tasks: null
+  num_training_examples: null
+  resume_id: null
+  save_every_steps: 1000
+  task: polynomial_regression
+  task_kwargs:
+    bias1: 0.0
+    bias2: 0.0
+    distribution: bigaussian
+    scale1: 1.0
+    scale2: 1.0
+  train_steps: 500001
+wandb:
+  entity: ''
+  log_every_steps: 100
+  name: 1d_standard256_12l_8ah_deg_3
+  notes: ''
+  project: in-context-training

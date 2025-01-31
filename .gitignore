@@ -1,0 +1,7 @@
+.ipynb_checkpoints
+__pycache__
+models.zip
+slurm*
+wandb*
+*model_*.pt
+*.pt
