@@ -1,13 +1,17 @@
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import numpy as np
 import torch
 
 from eval_table1 import BANDWIDTH, RIDGE, SCALES, baseline_predictions, evaluate
+from models import build_model
 from samplers import get_data_sampler
 from schema import load_config
 from tasks import get_task_sampler
+from train import train
 
 
 CONF = Path(__file__).with_name("conf")
@@ -64,6 +68,29 @@ class CheckpointOneTests(unittest.TestCase):
         self.assertEqual(tuple(report["summary"]), SCALES)
         for method, result in report["summary"][1].items():
             self.assertAlmostEqual(report["summary"][10][method]["mean"], result["mean"] * 100)
+
+    def test_deadline_saves_off_schedule_and_resume_matches(self):
+        args = load_config(CONF / "ckpt1_smoke.yaml")
+        args.training.train_steps = 4
+        device = torch.device("cpu")
+        with TemporaryDirectory() as output:
+            args.out_dir = output
+            path = Path(output) / "state.pt"
+            torch.manual_seed(42)
+            with patch("train.monotonic", side_effect=[0.0, 0.0, 2.0]):
+                self.assertTrue(train(build_model(args.model), args, device, stop_at=1.0))
+            self.assertFalse(path.with_suffix(".pt.tmp").exists())
+            checkpoint = torch.load(path, map_location=device, weights_only=True)
+            self.assertEqual(checkpoint["train_step"], 1)
+
+            self.assertFalse(train(build_model(args.model), args, device, resume_path=path))
+            resumed = torch.load(path, map_location=device, weights_only=True)
+            torch.manual_seed(42)
+            self.assertFalse(train(build_model(args.model), args, device))
+            continuous = torch.load(path, map_location=device, weights_only=True)
+            self.assertEqual(resumed["train_step"], 3)
+            for key in ("model_state_dict", "optimizer_state_dict"):
+                torch.testing.assert_close(resumed[key], continuous[key], rtol=0, atol=0)
 
 
 if __name__ == "__main__":

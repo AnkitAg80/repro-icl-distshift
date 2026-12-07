@@ -1,8 +1,10 @@
 import argparse
 import datetime
+import math
 from pathlib import Path
 import random
 import time
+from time import monotonic
 
 import numpy as np
 import torch
@@ -61,7 +63,10 @@ def restore_rng(rng, device):
     np.random.set_state((kind, np.asarray(keys, dtype=np.uint32), position, has_gauss, cached_gauss))
 
 
-def train(model, args, device, resume_path=None, log_metrics=None, benchmark_warmup=None):
+def train(
+    model, args, device, *, resume_path=None, log_metrics=None, benchmark_warmup=None,
+    benchmark_total_steps=None, stop_at=None,
+):
     training = args.training
     optimizer = torch.optim.Adam(model.parameters(), lr=training.learning_rate)
     curriculum = Curriculum(training.curriculum)
@@ -89,6 +94,10 @@ def train(model, args, device, resume_path=None, log_metrics=None, benchmark_war
     benchmark_start = None
     last_loss = None
     for step in progress:
+        if stop_at is not None and monotonic() >= stop_at:
+            save_checkpoint(state_path, model, optimizer, step - 1, device)
+            print(f"Session budget reached after {step} updates. Saved {state_path}", flush=True)
+            return True
         if benchmark_warmup is not None and step == benchmark_warmup:
             if device.type == "cuda":
                 torch.cuda.synchronize(device)
@@ -146,12 +155,18 @@ def train(model, args, device, resume_path=None, log_metrics=None, benchmark_war
             torch.cuda.synchronize(device)
         seconds = time.perf_counter() - benchmark_start
         steps = training.train_steps - benchmark_warmup
-        print(f"Benchmark: {steps} steps in {seconds:.3f}s, {steps / seconds:.3f} steps/s")
+        steps_per_second = steps / seconds
+        print(f"Benchmark: {steps} steps in {seconds:.3f}s, {steps_per_second:.3f} steps/s")
+        print(
+            f"Projected training time at measured rate: "
+            f"{benchmark_total_steps / (3600 * steps_per_second):.2f} h for {benchmark_total_steps:,} updates"
+        )
         if device.type == "cuda":
             print(
                 f"Peak CUDA memory: {torch.cuda.max_memory_allocated(device) / 2**20:.1f} MiB allocated, "
                 f"{torch.cuda.max_memory_reserved(device) / 2**20:.1f} MiB reserved"
             )
+    return False
 
 
 def check_resume_config(run_dir, args):
@@ -181,8 +196,10 @@ def cli():
     parser.add_argument("--device", default="cuda", choices=("cuda", "cpu"))
     parser.add_argument("--cuda-memory-mib", type=int, help="Cap the PyTorch CUDA allocator")
     parser.add_argument("--benchmark-warmup", type=int, help="Time remaining steps of a test run")
+    parser.add_argument("--stop-at-monotonic", type=float, help="Absolute session deadline from the local launcher")
     options = parser.parse_args()
     args = load_config(options.config)
+    benchmark_total_steps = args.training.train_steps
     args.test_run = args.test_run or options.test_run
     if args.test_run:
         curriculum = args.training.curriculum
@@ -201,6 +218,8 @@ def cli():
         parser.error("Benchmarking requires a test run and warm-up shorter than the run")
     if options.resume_from is not None and args.test_run:
         parser.error("A test run cannot resume a checkpoint")
+    if options.stop_at_monotonic is not None and (args.test_run or not math.isfinite(options.stop_at_monotonic)):
+        parser.error("A session deadline must be finite and requires a checkpointed training run")
 
     device = torch.device(options.device)
     if device.type == "cuda":
@@ -243,10 +262,15 @@ def cli():
             config=args.toDict(), notes=args.wandb.notes, name=args.wandb.name, mode="offline",
         )
     model = build_model(args.model).to(device).train()
-    train(model, args, device, resume_path, wandb_run.log if wandb_run else None, options.benchmark_warmup)
+    stopped_at_deadline = train(
+        model, args, device, resume_path=resume_path,
+        log_metrics=wandb_run.log if wandb_run else None,
+        benchmark_warmup=options.benchmark_warmup, benchmark_total_steps=benchmark_total_steps,
+        stop_at=options.stop_at_monotonic,
+    )
     if wandb_run:
         wandb_run.finish()
-    if not args.test_run and not options.skip_eval:
+    if not args.test_run and not options.skip_eval and not stopped_at_deadline:
         from eval import get_run_metrics
 
         get_run_metrics(args.out_dir, device=device)

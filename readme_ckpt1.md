@@ -7,8 +7,8 @@ The two configurations compare the paper's training distribution with the author
 | Safe YAML loading with relative inheritance | `src/schema.py`, `src/train.py` | The upstream `--config` command works without Quinine. Missing repository-local W&B settings use offline defaults. |
 | Selectable paper-uniform training | `src/conf/polynomial_regression_paper.yaml` | Existing uniform samplers draw both inputs and coefficients from U(−1, 1), while the released config still selects `bigaussian`. |
 | Paired Table 1 evaluation | `src/eval_table1.py` | Transformer, least squares, polynomial and RBF kernel ridge, and RBF Nadaraya–Watson use identical prefixes and the same six coefficient scales. Small batches keep the evaluator usable on a shared laptop. |
-| Checkpoint continuation and timing | `src/train.py` | The next optimizer update starts after the saved step. Current checkpoints include random-number-generator state and are replaced atomically. `--test-run --benchmark-warmup` enables bounded timing. |
-| Kaggle launcher | `kaggle/run_train.py` | Each training arm has a stable directory with checkpoints and appended logs. `--resume-from` can read a checkpoint restored from a prior session. |
+| Checkpoint continuation and timing | `src/train.py` | The next optimizer update starts after the saved step. Checkpoints record random-number-generator state and are replaced atomically, including at the launcher deadline. The benchmark reports throughput and projected full-run hours. |
+| Kaggle launcher | `kaggle/run_train.py` | Each training arm has a stable directory with checkpoints and appended logs. `--max-hours` sets the session budget, `--gpu` selects the child's physical GPU, and `--resume-from` imports a previous session's checkpoint. |
 
 ## Local setup and smoke commands
 
@@ -28,15 +28,40 @@ python src/eval_table1.py .ckpt1/smoke --functions 4 --prompts 4 --points 11 --s
 
 ## Checkpoint 2 handoff
 
-After checkpoint 2 is authorized, use the Kaggle runtime's CUDA-enabled PyTorch and install the rest of the dependencies with `pip install -r requirements-ckpt1.txt`. Use one process per run directory. The uniform config runs 500,000 optimizer updates. The released Gaussian config retains its 500,001 updates.
+After checkpoint 2 is authorized, use the Kaggle runtime's CUDA-enabled PyTorch and install the rest of the dependencies with `pip install -r requirements-ckpt1.txt`. Measure the uniform and Gaussian arms sequentially on the T4 before deciding the training budget. Each command runs 60 FP32 updates at batch 64 and 41 points, uses the final 50 for timing, and writes `benchmark.log`.
 
 ```bash
-python kaggle/run_train.py uniform
-python kaggle/run_train.py gaussian
+python kaggle/run_train.py uniform --gpu 0 --benchmark
+python kaggle/run_train.py gaussian --gpu 0 --benchmark
+```
+
+Prioritize the uniform arm on a single GPU. On a two-T4 runtime, launch the two arms in distinct processes and wait for both before exporting the notebook outputs. `--gpu` sets `CUDA_VISIBLE_DEVICES` in the child. Use one process per run directory. The launcher defaults to 11 hours from launch and checks the budget between optimizer updates. Allow time for the final atomic checkpoint to finish writing.
+
+```bash
+python kaggle/run_train.py uniform --gpu 0 --max-hours 11 &
+uniform_pid=$!
+python kaggle/run_train.py gaussian --gpu 1 --max-hours 11 &
+gaussian_pid=$!
+status=0
+wait "$uniform_pid" || status=1
+wait "$gaussian_pid" || status=1
+test "$status" -eq 0
+```
+
+1. Let each run finish or reach its budget and report that `state.pt` was saved. Save a Kaggle notebook version that contains the resulting `/kaggle/working/icl-<distribution>-seed42/` outputs, and confirm that the version has `state.pt`, `config.yaml`, and `train.log`.
+2. Create or version a Kaggle dataset from those outputs. Preserve each run directory with its `state.pt` and `config.yaml` together. Include `train.log` if you want the earlier session's log available for inspection.
+3. Attach that dataset as input to the next Kaggle session. From the path where Kaggle mounts it, pass the run directory to `--resume-from`. Keep the same distribution, seed, and batch size. The new session writes to `/kaggle/working`. If that destination already has a checkpoint, the launcher continues from it.
+
+```bash
+python kaggle/run_train.py uniform --gpu 0 --max-hours 11 \
+  --resume-from /kaggle/input/icl-checkpoints/icl-uniform-seed42
+```
+
+The uniform arm finishes at 500,000 updates and the Gaussian comparison at 500,001. After each arm finishes, run the full evaluation on its final checkpoint.
+
+```bash
 python src/eval_table1.py /kaggle/working/icl-uniform-seed42 --device cuda --output /kaggle/working/icl-uniform-table1.json
 python src/eval_table1.py /kaggle/working/icl-gaussian-seed42 --device cuda --output /kaggle/working/icl-gaussian-table1.json
 ```
-
-Keep a copy of each run's `state.pt` and `config.yaml` across sessions. If the checkpoint is mounted read-only in a new session, rerun the matching training arm with `--resume-from /kaggle/input/<checkpoint-folder>/<run-directory>` to write new checkpoints under `/kaggle/working`. The same command resumes from the destination once that directory has its own checkpoint. Follow the same batch size, seed and distribution when continuing a run.
 
 See [the checkpoint report](notes/ckpt1_report.md) for measured results and deviations and [the log](notes/ckpt1_log.md) for commands and failures.
