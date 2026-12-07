@@ -1,0 +1,14 @@
+inherit:
+    - polynomial_regression_paper.yaml
+model:
+    n_positions: 16
+    n_embd: 32
+    n_layer: 2
+    n_head: 2
+training:
+    batch_size: 8
+    save_every_steps: 100
+    keep_every_steps: -1
+    train_steps: 200
+    curriculum:
+        points: {start: 5, end: 11, inc: 2, interval: 60}

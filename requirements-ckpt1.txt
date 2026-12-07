@@ -1,0 +1,11 @@
+# Install CUDA torch separately from the PyTorch wheel index.
+transformers==4.53.3
+matplotlib
+munch
+numpy
+pandas
+PyYAML
+scikit-learn
+tqdm
+wandb
+xgboost

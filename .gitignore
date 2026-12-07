@@ -1,4 +1,6 @@
 .ipynb_checkpoints
+.venv/
+.ckpt1/
 __pycache__
 models.zip
 slurm*

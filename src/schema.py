@@ -1,79 +1,72 @@
-from quinine import (
-    tstring,
-    tinteger,
-    tfloat,
-    tboolean,
-    stdict,
-    tdict,
-    default,
-    required,
-    allowed,
-    nullable,
-)
-from funcy import merge
+from pathlib import Path
+
+from munch import Munch
+import yaml
 
 
-model_schema = {
-    "family": merge(tstring, allowed(["gpt2", "lstm"])),
-    "n_positions": merge(tinteger, required),  # maximum context length
-    "n_dims": merge(tinteger, required),  # latent dimension
-    "n_embd": merge(tinteger, required),
-    "n_layer": merge(tinteger, required),
-    "n_head": merge(tinteger, required),
+DEFAULTS = {
+    "test_run": False,
+    "training": {
+        "task_kwargs": {},
+        "data_kwargs": {},
+        "num_tasks": None,
+        "num_training_examples": None,
+        "batch_size": 64,
+        "learning_rate": 3e-4,
+        "train_steps": 1000,
+        "save_every_steps": 1000,
+        "keep_every_steps": -1,
+        "resume_id": None,
+        "curriculum": {"polynomial_degree": None},
+    },
+    "wandb": {
+        "project": "in-context-training",
+        "entity": "",
+        "notes": "",
+        "name": None,
+        "log_every_steps": 10,
+    },
 }
 
-curriculum_base_schema = {
-    "start": merge(tinteger, required),  # initial parameter
-    "end": merge(tinteger, required),  # limit of final value
-    "inc": merge(tinteger, required),  # how much to increment each time
-    "interval": merge(tinteger, required),  # increment every how many steps
-}
 
-curriculum_schema = {
-    "dims": stdict(curriculum_base_schema),
-    "points": stdict(curriculum_base_schema),
-    "polynomial_degree": merge(stdict(curriculum_base_schema),nullable,default(None)),
-}
+def merge_config(base, override):
+    result = base.copy()
+    for key, value in override.items():
+        previous = result.get(key)
+        if (
+            key not in {"data_kwargs", "task_kwargs"}
+            and isinstance(previous, dict)
+            and isinstance(value, dict)
+        ):
+            value = merge_config(previous, value)
+        result[key] = value
+    return result
 
-TASK_LIST = [
-    "linear_regression",
-    "sparse_linear_regression",
-    "linear_classification",
-    "relu_2nn_regression",
-    "decision_tree",
-    "quadratic_regression",
-    "affine_regression",
-    "polynomial_regression",
-]
 
-training_schema = {
-    "task": merge(tstring, allowed(TASK_LIST)),
-    "task_kwargs": merge(tdict, required),
-    "num_tasks": merge(tinteger, nullable, default(None)),
-    "num_training_examples": merge(tinteger, nullable, default(None)),
-    "data": merge(tstring, allowed(["gaussian","biuniform","bigaussian"])),
-    "data_kwargs": merge(tdict, nullable, default(None)),
-    "batch_size": merge(tinteger, default(64)),
-    "learning_rate": merge(tfloat, default(3e-4)),
-    "train_steps": merge(tinteger, default(1000)),
-    "save_every_steps": merge(tinteger, default(1000)),  # how often to checkpoint
-    "keep_every_steps": merge(tinteger, default(-1)),  # permanent checkpoints
-    "resume_id": merge(tstring, nullable, default(None)),  # run uuid64
-    "curriculum": stdict(curriculum_schema),
-}
+def read_config(path, parents=()):
+    path = Path(path).resolve()
+    if path in parents:
+        raise ValueError(f"Circular config inheritance at {path}")
+    # The authors' configs reference this optional, untracked W&B settings file.
+    if not path.exists() and path == Path(__file__).resolve().with_name("conf") / "wandb.yaml":
+        return {}
+    with path.open(encoding="utf-8") as stream:
+        raw = yaml.safe_load(stream)
+    if not isinstance(raw, dict):
+        raise ValueError(f"Expected a YAML mapping in {path}")
+    inherited = raw.pop("inherit", [])
+    if not isinstance(inherited, list) or not all(isinstance(entry, str) for entry in inherited):
+        raise ValueError(f"inherit must contain a list of paths in {path}")
+    config = {}
+    for entry in inherited:
+        config = merge_config(config, read_config(path.parent / entry, (*parents, path)))
+    return merge_config(config, raw)
 
-wandb_schema = {
-    "project": merge(tstring, default("in-context-training")),
-    "entity": merge(tstring, default("")),
-    "notes": merge(tstring, default("")),
-    "name": merge(tstring, nullable, default(None)),
-    "log_every_steps": merge(tinteger, default(10)),
-}
 
-schema = {
-    "out_dir": merge(tstring, required),
-    "model": stdict(model_schema),
-    "training": stdict(training_schema),
-    "wandb": stdict(wandb_schema),
-    "test_run": merge(tboolean, default(False)),
-}
+def load_config(path):
+    config = Munch.fromDict(merge_config(DEFAULTS, read_config(path)))
+    if config.model.family != "gpt2":
+        raise ValueError("This repository supports only the gpt2 model family")
+    if config.training.data not in {"gaussian", "bigaussian", "biuniform", "uniform"}:
+        raise ValueError(f"Unknown training data distribution: {config.training.data}")
+    return config

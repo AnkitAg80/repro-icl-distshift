@@ -1,7 +1,6 @@
 import math
 
 import torch
-import matplotlib.pyplot as plt
 import numpy as np
 
 class DataSampler:
@@ -12,6 +11,8 @@ class DataSampler:
         raise NotImplementedError
 
     def plot_distribution(self, samples):
+        import matplotlib.pyplot as plt
+
         plt.hist(samples[0, :, 0], bins=50, alpha=0.5)
         plt.title('Distribution of Samples')
         plt.xlabel('Value')
@@ -198,6 +199,8 @@ class BiUniformSampler(DataSampler):
         return xs_b
 
 def test_bi_uniform_sampler():
+    import matplotlib.pyplot as plt
+
     n_dims = 3
     b_size = 2
     n_points = 10000
@@ -231,6 +234,8 @@ def test_bi_uniform_sampler():
         plt.close()
 
 def test_bi_gaussian_sampler():
+    import matplotlib.pyplot as plt
+
     n_dims = 3
     b_size = 2
     n_points = 10000

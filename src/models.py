@@ -6,7 +6,6 @@ from sklearn.svm import LinearSVC
 from sklearn.linear_model import LogisticRegression, Lasso
 import warnings
 from sklearn import tree
-import xgboost as xgb
 
 from base_models import NeuralNetwork, ParallelNetworks
 
@@ -457,6 +456,8 @@ class XGBoostModel:
     # inds is a list containing indices where we want the prediction.
     # prediction made at all indices by default.
     def __call__(self, xs, ys, inds=None):
+        import xgboost as xgb
+
         xs, ys = xs.cpu(), ys.cpu()
 
         if inds is None:

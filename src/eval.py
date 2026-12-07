@@ -4,7 +4,6 @@ import sys
 
 from munch import Munch
 import numpy as np
-import pandas as pd
 from tqdm import tqdm
 import torch
 import yaml
@@ -368,6 +367,8 @@ def baseline_names(name):
 
 
 def read_run_dir(run_dir):
+    import pandas as pd
+
     all_runs = {}
     for task in os.listdir(run_dir):
         task_dir = os.path.join(run_dir, task)
