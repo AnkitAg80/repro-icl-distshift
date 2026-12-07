@@ -90,6 +90,8 @@ def train(
         print(f"Resuming at step {starting_step}", flush=True)
 
     state_path = Path(args.out_dir) / "state.pt"
+    if resume_path is not None and starting_step >= training.train_steps and not state_path.exists():
+        save_checkpoint(state_path, model, optimizer, starting_step - 1, device)
     progress = tqdm(range(starting_step, training.train_steps), mininterval=1)
     benchmark_start = None
     last_loss = None

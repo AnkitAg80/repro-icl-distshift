@@ -14,6 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("distribution", choices=("uniform", "gaussian"))
     parser.add_argument("--working", type=Path, default=Path("/kaggle/working"))
+    parser.add_argument("--run-dir", type=Path, help="Override the output directory for this arm")
     parser.add_argument("--resume-from", type=Path)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--steps", type=int)
@@ -32,7 +33,7 @@ def main():
         parser.error("--benchmark fixes the step and batch counts and starts with fresh weights")
     repo = Path(__file__).resolve().parents[1]
     suffix = "_paper" if args.distribution == "uniform" else ""
-    run_dir = args.working.resolve() / f"icl-{args.distribution}-seed{args.seed}"
+    run_dir = (args.run_dir or args.working / f"icl-{args.distribution}-seed{args.seed}").resolve()
     command = [
         sys.executable, "-u", str(repo / "src/train.py"),
         "--config", str(repo / f"src/conf/polynomial_regression{suffix}.yaml"),

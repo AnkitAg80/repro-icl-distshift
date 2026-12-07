@@ -65,3 +65,9 @@ python src/eval_table1.py /kaggle/working/icl-gaussian-seed42 --device cuda --ou
 ```
 
 See [the checkpoint report](notes/ckpt1_report.md) for measured results and deviations and [the log](notes/ckpt1_log.md) for commands and failures.
+
+## Checkpoint 2 upload bundles
+
+`python kaggle/build_bundles.py <new-directory>` prepares `code/`, `bench/`, and `train/`. Upload `code/` as the `ankitag681/icl-code` dataset first. The included flat `icl-code.zip` preserves the source tree when the Kaggle CLI uses its default directory handling. Upload `bench/` as `ankitag681/icl-t4-bench` and use the resulting `bench.json` for scheduling. Upload `train/` as `ankitag681/icl-train` for the 11-hour training session.
+
+The kernel entries start both arms concurrently on the two T4s. They accept the code dataset as an expanded tree or as the uploaded zip. To continue training, attach the saved outputs as an additional dataset source. Keep `state.pt` and `config.yaml` together under `uniform/` or `gaussian/`, or in `uniform.zip` and `gaussian.zip`. Each arm resumes independently and writes under the matching `/kaggle/working/<arm>/` directory. Attach one prior checkpoint per arm.

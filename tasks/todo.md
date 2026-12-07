@@ -22,3 +22,11 @@ Constraints: local lane repo only, no uploads, no long training, no subagents. K
 ## Review
 
 The released config trained on CUDA. The uniform run resumed to a checkpoint with exactly the same parameters and Adam state as an uninterrupted run. The Table 1 smoke covered all scales and estimators. The Kaggle launcher stopped at its deadline and restored the saved checkpoint in a fresh local process. Checkpoint 2 still requires the batch-64 T4 measurement and the Kaggle dataset handoff.
+
+## Checkpoint 2 bundle handoff
+
+- [x] Add shared Kaggle entry code and separate benchmark and training entry points. Wire two GPUs, benchmark JSON, and prior-output discovery without changing the direct training defaults.
+- [x] Exercise standalone entries with fake Kaggle mounts and run a bounded local training smoke. Check exact upload metadata and exclude repo state and outputs.
+- [x] Verify the staged code dataset and two kernel folders in the requested handoff directory. Prepare the entry scripts for a local commit.
+
+Both copied entries passed with fake T4 devices. The benchmark used an expanded code dataset, and training used a nested zipped code dataset and separate expanded and zipped checkpoints. A real local CUDA step produced the Gaussian checkpoint, and importing a completed uniform checkpoint populated all three files in the requested arm directory. The actual dual-T4 run remains with the moderator.
