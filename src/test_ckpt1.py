@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 import torch
 
-from eval_table1 import BANDWIDTH, RIDGE, SCALES, baseline_predictions, evaluate
+from eval_table1 import BANDWIDTH, METHODS, RIDGE, SCALES, baseline_predictions, evaluate
 from models import build_model
 from samplers import get_data_sampler
 from schema import load_config
@@ -64,10 +64,66 @@ class CheckpointOneTests(unittest.TestCase):
             self.assertLessEqual(len(inputs), 2)
             return torch.zeros_like(labels)
 
-        report = evaluate(zero_model, torch.device("cpu"), [42, 123], 2, 3, 5, 2)
+        report = evaluate(zero_model, torch.device("cpu"), [42, 123], 2, 3, 41, 2)
+        self.assertEqual(report["sampling"], "paired")
+        self.assertEqual(report["positions"], list(range(2, 41)))
         self.assertEqual(tuple(report["summary"]), SCALES)
         for method, result in report["summary"][1].items():
             self.assertAlmostEqual(report["summary"][10][method]["mean"], result["mean"] * 100)
+            self.assertAlmostEqual(
+                report["nmse"]["summary"][10][method]["mean"], report["nmse"]["summary"][1][method]["mean"]
+            )
+        for sigma in SCALES:
+            self.assertAlmostEqual(report["nmse"]["summary"][sigma]["transformer"]["mean"], 1)
+            for method in METHODS:
+                by_position = report["per_position_mse"]["summary"][sigma][method]
+                curves = [report["per_position_mse"]["per_seed"][seed][sigma][method] for seed in (42, 123)]
+                self.assertEqual(len(by_position["mean"]), 39)
+                np.testing.assert_allclose(by_position["mean"], np.mean(curves, axis=0))
+                np.testing.assert_allclose(by_position["std"], np.std(curves, axis=0))
+                self.assertAlmostEqual(report["summary"][sigma][method]["mean"], np.mean(by_position["mean"]))
+                self.assertAlmostEqual(
+                    report["mse_from_3"]["summary"][sigma][method]["mean"], np.mean(by_position["mean"][1:])
+                )
+
+    def test_nmse_uses_total_target_energy_from_each_slice(self):
+        def misses_first_query(inputs, labels):
+            predictions = labels.clone()
+            predictions[:, 2] = 0
+            return predictions
+
+        device = torch.device("cpu")
+        zero = evaluate(lambda inputs, labels: torch.zeros_like(labels), device, [42], 1, 3, 5, 2)
+        target_energy = zero["per_position_mse"]["per_seed"][42][5]["transformer"]
+        report = evaluate(misses_first_query, device, [42], 1, 3, 5, 2)
+        self.assertAlmostEqual(report["nmse"]["per_seed"][42][5]["transformer"], target_energy[0] / sum(target_energy))
+        self.assertAlmostEqual(report["nmse_from_3"]["per_seed"][42][5]["transformer"], 0)
+
+        shortest = evaluate(misses_first_query, device, [42], 1, 1, 3, 1)
+        for metric in ("mse_from_3", "nmse_from_3"):
+            self.assertEqual(shortest[metric]["summary"][1]["transformer"], {"mean": None, "std": None})
+
+    def test_unpaired_redraws_functions_and_prompts_reproducibly(self):
+        draws = []
+
+        def capture_draw(inputs, labels):
+            draws.append((inputs[0, :, 0].clone(), labels[0].clone()))
+            return torch.zeros_like(labels)
+
+        device = torch.device("cpu")
+        paired = evaluate(capture_draw, device, [42], 1, 1, 5, 1)
+        paired_draws = draws.copy()
+        draws.clear()
+        unpaired = evaluate(capture_draw, device, [42], 1, 1, 5, 1, unpaired=True)
+        self.assertEqual(unpaired["sampling"], "unpaired")
+        self.assertEqual(unpaired["per_seed"][42][1], paired["per_seed"][42][1])
+        x, y = draws[-1]
+        paired_x, paired_y = paired_draws[-1]
+        self.assertFalse(torch.equal(x, paired_x))
+        slope = (y[1] - y[0]) / (x[1] - x[0])
+        paired_slope = (paired_y[1] - paired_y[0]) / (paired_x[1] - paired_x[0])
+        self.assertNotAlmostEqual(float(slope), float(paired_slope))
+        self.assertEqual(unpaired, evaluate(capture_draw, device, [42], 1, 1, 5, 1, unpaired=True))
 
     def test_deadline_saves_off_schedule_and_resume_matches(self):
         args = load_config(CONF / "ckpt1_smoke.yaml")
