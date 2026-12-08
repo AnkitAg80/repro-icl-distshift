@@ -2,6 +2,8 @@
 
 Recorded before inspecting full checkpoint results. These verdicts apply to the **paper-uniform arm** trained on degree-one polynomials with inputs and coefficients from U(−1, 1). The released `bigaussian` arm is a separate comparison with broader training support. Report its metrics alongside the uniform arm without assigning it a Table 1 verdict.
 
+Revised before results: 2026-12-08, reason: cross-family review.
+
 ## Primary protocol and sensitivity checks
 
 Use the literal Appendix C slice `[2:]`, with zero-based query positions 2–40, and the default paired draws across σ. Evaluate 100 functions per seed, 64 prompts per function and 41 points per prompt for seeds `42`, `123`, `456`, `789` and `1011`. Report MSE and NMSE at every Table 1 scale. NMSE divides the sum of squared errors by the sum of squared targets over the same scored queries within each seed. Summarize seed-level values with the mean and population standard deviation (`ddof=0`).
@@ -14,10 +16,12 @@ Compare the Transformer at σ=1, 5 and 10 with the published Table 1 MSE and Tab
 
 | Verdict | Predeclared rule |
 | --- | --- |
-| **Reproduced** | MSE at σ=1 is at most `1e-4`. At σ=5 it exceeds the paper's NW-RBF `0.74`, and at σ=10 it exceeds `5`, well above the paper's NW-RBF `2.75`. NMSE rises from σ=1 through 5 to 10 and reaches at least `0.3`. The paper check gives roughly `15–45` as an expected σ=10 MSE range. |
-| **Partial / gray zone** | Near-zero MSE at σ=1 with σ=10 MSE in `[0.5, 5]` is the explicit gray zone. Also use this tier for completed runs with mixed evidence, such as MSE below `0.5` at σ=10 alongside substantial error at σ=5, or high shifted MSE with weak NMSE growth. State which criteria held. |
+| **Reproduced** | MSE at σ=1 is at most `1e-4`. At σ=5 it exceeds the paper's NW-RBF `0.74`, and at σ=10 it exceeds `5`, well above the paper's NW-RBF `2.75`. NMSE rises from σ=1 through 5 to 10 and reaches at least `0.3`. |
+| **Partial / gray zone** | Any complete, converged uniform run meeting neither Reproduced nor Falsified. With σ=1 MSE at most `1e-4`, this includes σ=10 MSE in `[0.5, 5]`, σ=10 MSE below `0.5` with σ=5 MSE above `0.57`, or σ=10 MSE above `5` with σ=5 MSE at most `0.74`, σ=10 NMSE below `0.3`, or NMSE that fails to rise strictly from σ=1 through 5 to 10. State which criteria held. |
 | **Falsified** | MSE below `0.5` at σ=10 **and** σ=5 MSE within one order of magnitude of the paper's KRR-RBF value (`≤0.57`), or a converged uniform run with σ=1 MSE above `1e-4`. In either case report the NMSE profile and whether it supports the raw-MSE interpretation. |
 
-Apply these rules to complete evaluation runs. If σ=1 MSE is high, check the training loss curve and completed updates for convergence before assigning the in-distribution falsification verdict. An interrupted or visibly undertrained checkpoint leaves that verdict pending.
+Apply these rules to complete, converged uniform runs. Check convergence using the training loss curve and completed updates. An interrupted or visibly undertrained run stays pending.
 
-The paper's `27.1 ± 2.3` at σ=10 describes evaluation-seed spread for one trained checkpoint. Our uniform arm likewise uses one training seed (`42`). Evaluation-seed spread measures sensitivity to held-out draws only. The paper reports σ=10 MSE between about `27` and `36` across degree-one runs or tables, so regard the stated ~`15–40` range as rough context. A single checkpoint cannot measure training-seed variability. [Independent full-paper check, section 4](../../../paper_debate/verify/icl_paper_agy.md)
+Check Falsified first, then Reproduced, else assign Partial.
+
+The paper's `27.1 ± 2.3` at σ=10 describes evaluation-seed spread for one trained checkpoint. Our uniform arm likewise uses one training seed (`42`). Evaluation-seed spread measures sensitivity to held-out draws only. Treat the ~`15–40` range as rough context for σ=10 MSE across degree-one runs. A single checkpoint cannot measure training-seed variability. [Independent full-paper check, section 4](../../../paper_debate/verify/icl_paper_agy.md)
