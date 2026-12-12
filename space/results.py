@@ -103,11 +103,12 @@ def gaussian_note():
     return (
         f"**{GAUSSIAN.capitalize()}.** The released configuration trains inputs and coefficients "
         f"on N(0,1) instead of U(−1,1). On the same test protocol it stays accurate through σ=7 "
-        f"(MSE {m7:.3f}) and reaches {m10:.2f} at σ=10. This points in the same direction as Table 7's "
-        "finding that wider training support delays degradation. Both training distributions change, "
-        "and Gaussian tails differ from widening a uniform range. It keeps σ=1 accurate "
-        f"({m1:.2g} versus Table 7's {wide}). The evaluated range ends at σ=10, so the result shows "
-        "delayed degradation. Reproducing Table 1 requires replacing the released configuration with "
+        f"(MSE {m7:.3f}) and reaches {m10:.2f} at σ=10. This points in the same direction as Appendix G.3 "
+        "Table 7's finding that wider training support delays degradation. The comparison is not "
+        "like-for-like because both training distributions change and unbounded Gaussian tails differ "
+        f"from widening a uniform range. It keeps σ=1 accurate ({m1:.2g} versus Table 7's {wide}). "
+        "σ > 10 was not tested, so this shows a later collapse, not immunity. "
+        "Reproducing Table 1 requires replacing the released configuration with "
         f"U(−1,1). Table 7 is paper-reported, not reproduced by us. [Paper Table 7]({paper['arxiv']}#A7.T7)"
     )
 
