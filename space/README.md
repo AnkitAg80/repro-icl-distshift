@@ -86,7 +86,7 @@ The [pre-registration](data/preregistration.md) revision is dated December 8, 20
 
 <!-- BEGIN VERIFICATION -->
 
-Three independent checkers from distinct model families confirmed the protocol and the Reproduced tier. Antigravity / Gemini ([icl_ckpt3_agy.md](data/verification/icl_ckpt3_agy.md)), lj-claude / Claude ([icl_ckpt3_claude.md](data/verification/icl_ckpt3_claude.md)), Grok / xAI ([icl_ckpt3_grok.md](data/verification/icl_ckpt3_grok.md)). The reports will also appear in the agent-trace dataset.
+Three independent checkers from distinct model families confirmed the protocol and the Reproduced tier. Antigravity / Gemini ([icl_ckpt3_agy.md](data/verification/icl_ckpt3_agy.md)), lj-claude / Claude ([icl_ckpt3_claude.md](data/verification/icl_ckpt3_claude.md)), Grok / xAI ([icl_ckpt3_grok.md](data/verification/icl_ckpt3_grok.md)). The reports are also in the [agent-trace dataset](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/icl-agent-trace).
 
 The seed-42 paired GPU re-run was bit-identical across all stored metrics, methods and positions. The training logs and Adam step counters confirm continuity across the three sessions (0 → 231,036 → 455,079 → 500,000 updates).
 
@@ -114,7 +114,7 @@ Full mode prints the training command and both evaluation commands. Add `--execu
 
 ## Agent trace
 
-Agent trace dataset: _(link added by the moderator)_
+Agent trace dataset: [https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/icl-agent-trace](https://huggingface.co/datasets/Neurips-2026-MLIntern-Repro/icl-agent-trace)
 
 ## Takeaways (written by the human participant)
 
