@@ -1,0 +1,20 @@
+Uniform training convergence check, seed 42
+Source: icl_train_s{1,2,3}/uniform/train.log
+Loss is full-prompt training MSE, including the first two positions.
+Windows are based on resume offsets plus displayed progress. The log samples minibatch losses.
+Session 1: offset 0, 36609 sampled losses, last displayed update 231036, SHA-256 5b562e6c80a588ff76742e2822bd30c57e832a3e357fda2c8c04ba88cc6a557a
+Session 2: offset 231036, 37341 sampled losses, last displayed update 455079, SHA-256 b3fa588cd1a322756f0fef349affc53a980a8a5356ce85736a3fcef6cb8c79aa
+Session 3: offset 455079, 7483 sampled losses, last displayed update 500000, SHA-256 75e2c60463b2dabb177916b2bf4ede2936b1b3b21e36547029835d9b0c08073e
+Session 3 final minibatch loss: 0.0173093472
+Displayed update window | samples | mean | median
+     1 to  10000 |   648 | 0.05269261 | 0.04129785
+ 40001 to  50000 |  1666 | 0.01467576 | 0.01466315
+ 90001 to 100000 |  1667 | 0.01461008 | 0.01453370
+190001 to 200000 |  1666 | 0.01465666 | 0.01465870
+290001 to 300000 |  1666 | 0.01465412 | 0.01458970
+390001 to 400000 |  1667 | 0.01457395 | 0.01450210
+440001 to 450000 |  1666 | 0.01456267 | 0.01449800
+460001 to 470000 |  1667 | 0.01457690 | 0.01453150
+470001 to 480000 |  1667 | 0.01459036 | 0.01459710
+480001 to 490000 |  1666 | 0.01452540 | 0.01445500
+490001 to 500000 |  1668 | 0.01457048 | 0.01456450
