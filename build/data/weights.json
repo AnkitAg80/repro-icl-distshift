@@ -1,0 +1,12 @@
+{
+  "uniform": {
+    "completed_updates": 500000,
+    "checkpoint_sha256": "1b84115ea29bed94153fa60ad4b7b339ecf80419ef397975df3c18928657816a",
+    "sha256": "15fd815b8fe4f5cb9f08eb2dcfe63d7b03f986ed4e25ca664313544497d1ed9c"
+  },
+  "gaussian": {
+    "completed_updates": 500001,
+    "checkpoint_sha256": "0dee5136a0f8d8cd8f22acc49c51f7c23dff0ce3669e4a5e093e2644e1b099b4",
+    "sha256": "e8070e6394f8442169e13248d1d8b345d7c5cc0d4afda02d2a3911e15b6fd399"
+  }
+}

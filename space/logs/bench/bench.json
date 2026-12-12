@@ -1,0 +1,23 @@
+{
+  "batch_size": 64,
+  "points": 41,
+  "precision": "fp32",
+  "warmup_steps": 10,
+  "target_steps": 500000,
+  "arms": {
+    "uniform": {
+      "gpu": 0,
+      "timed_steps": 50,
+      "seconds": 8.066,
+      "steps_per_second": 6.199,
+      "projected_hours_500k": 22.40504740908032
+    },
+    "gaussian": {
+      "gpu": 1,
+      "timed_steps": 50,
+      "seconds": 8.024,
+      "steps_per_second": 6.231,
+      "projected_hours_500k": 22.289983772891816
+    }
+  }
+}

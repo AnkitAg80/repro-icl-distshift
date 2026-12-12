@@ -1,0 +1,14 @@
+Gradio 6.33.0: GET / returned 200 for build.
+Cold live demo API wall time: 10.50 s.
+Closing server running on port: 50820
+rtk : Traceback (most recent call last):
+At line:2 char:32
++ ... NG='utf-8'; rtk proxy .venv\Scripts\python.exe -B -u .ckpt1/smoke_ckp ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\ankit\Downloads\neurips\repos\icl\.ckpt1\smoke_ckpt4_final.py", line 60, in <module>
+    assert seconds < 5, seconds
+           ^^^^^^^^^^^
+AssertionError: 10.495902199996635

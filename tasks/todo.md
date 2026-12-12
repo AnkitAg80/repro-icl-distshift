@@ -30,3 +30,12 @@ The released config trained on CUDA. The uniform run resumed to a checkpoint wit
 - [x] Verify the staged code dataset and two kernel folders in the requested handoff directory. Prepare the entry scripts for a local commit.
 
 Both copied entries passed with fake T4 devices. The benchmark used an expanded code dataset, and training used a nested zipped code dataset and separate expanded and zipped checkpoints. A real local CUDA step produced the Gaussian checkpoint, and importing a completed uniform checkpoint populated all three files in the requested arm directory. The actual dual-T4 run remains with the moderator.
+
+## Checkpoint 4 local builds
+
+- [x] Read the lane briefs, inspect the example Spaces, and locate the committed results and training logs.
+- [x] Package the standalone reproduction Space, verify its provenance, and launch and time its CPU quick mode. Report this part and await approval.
+- [x] Build and launch the standalone explainer after approval. Check every scale and both arms against their source JSON.
+- [x] Write the checkpoint report and readme and verify the artifacts for the local commit and moderator handoff.
+
+The approved follow-up uses NumPy FP32 for CPU inference and the original PyTorch forward pass for full evaluation. The final two-function, two-prompt quick draw passed the stricter timing limit. Both apps' launch and CPU timings are in `notes/ckpt4_report.md`. The independent reports and corrections are included in each standalone folder.

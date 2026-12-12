@@ -1,0 +1,4 @@
+Gradio 6.33.0: GET / returned 200 for build.
+First live demo HTTP wall time: 1.68 s.
+Verified every slider scale, every method, both arms, and both plot endpoints.
+Closing server running on port: 61637

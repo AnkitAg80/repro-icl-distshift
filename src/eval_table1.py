@@ -10,9 +10,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-import torch
-
-from eval import get_model_from_run
 
 
 SCALES = (1, 2, 3, 5, 7, 10)
@@ -66,8 +63,7 @@ def summarize(per_seed):
     return {"per_seed": per_seed, "summary": summary}
 
 
-@torch.inference_mode()
-def evaluate(model, device, seeds, functions, prompts, points, batch_size, *, unpaired=False):
+def evaluate_predictions(predict, seeds, functions, prompts, points, batch_size, *, unpaired=False):
     positions = list(range(2, points))
     count = functions * prompts
     scale_groups = [(sigma,) for sigma in SCALES] if unpaired else [SCALES]
@@ -94,11 +90,9 @@ def evaluate(model, device, seeds, functions, prompts, points, batch_size, *, un
                     kernel_sse = {
                         name: np.square(pred - eval_labels).sum(axis=0) for name, pred in predictions.items()
                     }
-                    inputs = torch.from_numpy(block).unsqueeze(-1).to(device)
                     for sigma in scales:
                         scaled_labels = sigma * labels
-                        targets = torch.as_tensor(scaled_labels, dtype=inputs.dtype, device=device)
-                        pred = model(inputs, targets)[:, 2:].cpu().numpy()
+                        pred = predict(block, scaled_labels)[:, 2:]
                         sse[sigma]["transformer"] += np.square(pred - scaled_labels[:, 2:]).sum(axis=0)
                         for name, squared_error in kernel_sse.items():
                             sse[sigma][name] += sigma**2 * squared_error
@@ -125,6 +119,20 @@ def evaluate(model, device, seeds, functions, prompts, points, batch_size, *, un
     return result
 
 
+def evaluate(model, device, seeds, functions, prompts, points, batch_size, *, unpaired=False):
+    import torch
+
+    def predict(block, labels):
+        inputs = torch.from_numpy(block).unsqueeze(-1).to(device)
+        targets = torch.as_tensor(labels, dtype=inputs.dtype, device=device)
+        return model(inputs, targets).cpu().numpy()
+
+    with torch.inference_mode():
+        return evaluate_predictions(
+            predict, seeds, functions, prompts, points, batch_size, unpaired=unpaired,
+        )
+
+
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_dir", type=Path)
@@ -141,6 +149,9 @@ def cli():
         parser.error("Use positive function, prompt and batch counts, and at least three points")
     if len(set(args.seeds)) != len(args.seeds) or min(args.seeds) < 0:
         parser.error("Use unique, non-negative seeds")
+    import torch
+    from eval import get_model_from_run
+
     device = torch.device(args.device)
     model, config = get_model_from_run(args.run_dir, device="cpu")
     degree = config.training.curriculum.polynomial_degree

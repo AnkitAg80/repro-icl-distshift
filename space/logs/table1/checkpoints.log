@@ -1,0 +1,10 @@
+uniform state.pt train_step=499999 (zero-based), completed_updates=500000, Adam step counters=[500000], configured train_steps=500000
+uniform state.pt SHA-256 1b84115ea29bed94153fa60ad4b7b339ecf80419ef397975df3c18928657816a
+uniform training data=uniform, task coefficients={'distribution': 'uniform', 'lower': -1.0, 'upper': 1.0}, model positions=256
+gaussian state.pt train_step=500000 (zero-based), completed_updates=500001, Adam step counters=[500001], configured train_steps=500001
+gaussian state.pt SHA-256 0dee5136a0f8d8cd8f22acc49c51f7c23dff0ce3669e4a5e093e2644e1b099b4
+gaussian training data=bigaussian, task coefficients={'bias1': 0.0, 'bias2': 0.0, 'distribution': 'bigaussian', 'scale1': 1.0, 'scale2': 1.0}, model positions=256
+gaussian model_500000.pt tensors exactly match state.pt
+PyTorch 2.7.1+cu128, CUDA runtime 12.8
+GPU NVIDIA GeForce RTX 3050 Laptop GPU
+Device selected: cuda

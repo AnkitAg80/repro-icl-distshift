@@ -2,14 +2,46 @@
 
 December 9, 2026
 
-**Uniform verdict — Reproduced.** The preregistered paired `[2:]` evaluation gives Transformer MSE of `3.5325e-5` at σ=1, `3.4741` at σ=5 and `25.851` at σ=10. NMSE rises from `8.3322e-5` to `0.32539` to `0.60546` at those scales. The increase persists after normalizing for target energy. [Preregistration](preregistration.md) · [Primary results](table1/uniform-paired.json)
+<!-- BEGIN VERDICT -->
+
+**Reproduced (pre-registered criteria): the qualitative cliff in Table 1, not every value.**
+
+One independently trained degree-one checkpoint (U(−1,1) training, 500,000 updates, single training seed) has near-zero in-distribution error (σ=1 MSE 3.5e-05, about 4× the paper's 9e-06). Error rises sharply with σ to 25.85 at σ=10, inside the paper's 27.1 ± 2.3. NMSE rises 8.3e-05 → 0.33 → 0.61 at σ=1, 5, 10 (paper 2.05e-05, 0.37, 0.65). At σ=2, 3, and 5, MSE is 19–30% below the paper with paired draws and 6–13% below with fresh per-σ draws. [Paper Tables 1, 3 and 4](https://arxiv.org/html/2502.03503v4) · [Paired evaluation](table1/uniform-paired.json) · [Unpaired evaluation](table1/uniform-unpaired.json)
+
+<!-- END VERDICT -->
+
+[Preregistration](preregistration.md) · [Primary results](table1/uniform-paired.json)
 
 ## Checkpoints and protocol
 
-- The evaluator loaded each arm's final `state.pt`. Uniform stored zero-based `train_step=499999`, and all AdamW counters were `500000`. The released-config `bigaussian` arm stored `train_step=500000` after `500001` updates. Its exported `model_500000.pt` and the model weights in `state.pt` matched tensor for tensor. Both arms used training seed 42. [Checkpoint verification and hashes](table1/checkpoints.log)
+- The evaluator loaded each arm's final `state.pt`. Uniform stored zero-based `train_step=499999`, and all Adam step counters were `500000`. Training used plain Adam with zero weight decay. The released-config `bigaussian` arm stored `train_step=500000` after `500001` updates. Its exported `model_500000.pt` and the model weights in `state.pt` matched tensor for tensor. Both arms used training seed 42. [Checkpoint verification and hashes](table1/checkpoints.log)
 - Uniform training met the convergence check. The sampled mean full-prompt training loss was `0.01453–0.01459` across the final four 10,000-update windows. The final logged minibatch loss was `0.0173093`. Training loss includes the first two positions, which the evaluation excludes. [Training-loss audit](table1/training-loss.log)
 - Both arms were evaluated on a local RTX 3050 Laptop GPU using the evaluator at `b6cb870` with an inference batch size of 64. Each run uses 100 degree-one functions per seed, 64 prompts per function, 41 points per prompt, and evaluation seeds `42, 123, 456, 789, 1011`. Inputs remain uniform on `[-1, 1]` while σ scales both coefficients. `[2:]` scores positions 2–40 and `[3:]` drops position 2. Paired runs reuse the same base draws across scales. Unpaired runs draw fresh functions and prompts per scale. [Appendix C](https://arxiv.org/html/2502.03503v4#A3)
 - Reported spreads are population standard deviations across the five evaluation seeds for a single training seed. NMSE is calculated within each seed as total squared error divided by total squared target values, then averaged across seeds.
+
+### Declared differences
+
+<!-- BEGIN PROTOCOL -->
+
+The uniform arm uses the released GPT-2 architecture with 12 pre-normalized layers, 8 heads, width 256, final LayerNorm, and zero dropout. It interleaves scalar inputs and labels and reads predictions at input tokens. Its positional table has 512 entries and its prompts use at most 82 tokens. The stock token-embedding table is allocated and unused because the model receives scalar embeddings directly. Training inputs and coefficients are U(−1,1), with fresh noiseless degree-one prompts. At test time the inputs stay U(−1,1) and σ scales both coefficients.
+
+- **Optimizer and curriculum.** Plain Adam, zero weight decay, no decoupled decay, fixed learning rate 1e-4, β=(0.9, 0.999), ε=1e-8 and batch size 64. The degree stays at one. The context grows from 11 to 41 points by two every 2,000 updates. The loader restores model, optimizer and RNG state and replays the curriculum at resume. The released training code averages squared error over every position, including the first prediction. The paper's Eq. (1) starts with the next prediction.
+- **Hardware and software.** The paper reports a single A100 80 GB. We ran three resumed Kaggle sessions using the dual-T4 launcher. The final session log records Tesla T4, FP32, PyTorch 2.11.0+cu130 and Transformers 4.53.3. The first two session logs do not print GPU names. The released environment lists PyTorch 1.11 and Transformers 4.17.0. The modern training stack uses SDPA, and the local full evaluation ran on an RTX 3050 with PyTorch 2.7.1+cu128 and Transformers 4.53.3.
+- **Draws.** We trained one checkpoint per arm with seed 42. The paper does not specify a training seed. The reported spreads are population standard deviations across its five evaluation seeds, rather than variation across trained models. Our NumPy `default_rng` draws fresh inputs for each function. The paper does not state its exact generator, and the upstream evaluation utility reused one input grid across functions. The primary evaluation reuses base draws across σ. The paper's kernel rows suggest different draws, so we also evaluate fresh functions and prompts at each σ.
+- **Scoring and numerics.** We score Eq. (7)'s `[2:]` and report `[3:]` to check the alternative reading of the prose. The full evaluation casts inputs and model labels to float32, constructs target labels in float64 and uses inference batches of 64. It reports the Table 1 scale subset for MSE and NMSE. Tables 3 and 4 also include intermediate scales outside that subset.
+- **Kernel conventions.** The authors did not release baseline code. We use polynomial kernel `1 + xx′`, unnormalized ridge `K + λI` with λ=1e-3, and RBF bandwidth from a 4,096-point uniform training-distribution grid at seed 0 plus the paper's 1e-6 epsilon. Appendix C leaves the polynomial formula, ridge normalization, and exact bandwidth grid unspecified.
+
+<!-- END PROTOCOL -->
+
+## Independent verification
+
+<!-- BEGIN VERIFICATION -->
+
+Three independent checkers from distinct model families confirmed the protocol and the Reproduced tier. Antigravity / Gemini ([icl_ckpt3_agy.md](../space/data/verification/icl_ckpt3_agy.md)), lj-claude / Claude ([icl_ckpt3_claude.md](../space/data/verification/icl_ckpt3_claude.md)), Grok / xAI ([icl_ckpt3_grok.md](../space/data/verification/icl_ckpt3_grok.md)). The reports will also appear in the agent-trace dataset.
+
+The seed-42 paired GPU re-run was bit-identical across all stored metrics, methods and positions. The training logs and Adam step counters confirm continuity across the three sessions (0 → 231,036 → 455,079 → 500,000 updates).
+
+<!-- END VERIFICATION -->
 
 ## Uniform verdict checks
 
@@ -47,9 +79,13 @@ Transformer NMSE rises with σ in both the paper's evaluation and our primary ev
 | Paper Table 4 | 2.05e-5 | 0.02 | 0.15 | 0.37 | 0.52 | 0.65 |
 | Uniform paired `[2:]` | 8.3322e-05 ± 2.4152e-05 | 0.018348 ± 0.00065703 | 0.11352 ± 0.002628 | 0.32539 ± 0.0047864 | 0.47054 ± 0.0052251 | 0.60546 ± 0.0050111 |
 
-The primary uniform Transformer MSE is about 3.9× the paper's at σ=1 and 4.5% lower at σ=10. At σ=10 the local Transformer MSE is about 50× the local KRR-RBF MSE. The paper's corresponding ratio is about 118×. [Paper Table 1](https://arxiv.org/html/2502.03503v4#S3.T1)
+<!-- BEGIN COMPARISON -->
 
-The kernel baseline convention gap is sensitive to the scoring slice. In paired data, position 2 accounts for 95.3% of polynomial KRR's total squared error, 43.7% of RBF KRR's, and 9.6% of RBF NW's. At σ=10, `[3:]` moves KRR-Poly from `0.017605` to `0.00085232`, KRR-RBF from `0.51410` to `0.29680`, and NW-RBF from `2.8698` to `2.6632`. Appendix C explicitly describes `[2:]` and leaves implementation details such as the polynomial kernel formula, ridge normalization, and bandwidth-grid size and seed unspecified. The sensitivity isolates how much dropping one query changes our baselines. [Appendix C](https://arxiv.org/html/2502.03503v4#A3) · [Prior convention-gap report](ckpt1_report.md)
+At σ=10 our Transformer MSE is about 112× the paper's published KRR-RBF (0.230). The paper's own ratio is about 118×. [Paper Table 1](https://arxiv.org/html/2502.03503v4#S3.T1)
+
+The paired KRR rows are roughly 2–8× the paper's. NW is within about 30%. The authors released no KRR or NW baseline code. Appendix C leaves the polynomial kernel formula, ridge normalization and bandwidth-grid size and seed unspecified. Dropping position 2 changes the baselines without reconciling all rows. At σ=10 KRR-Poly falls below the published value and KRR-RBF remains about 1.3× the paper's. [Appendix C](https://arxiv.org/html/2502.03503v4#A3)
+
+<!-- END COMPARISON -->
 
 ## Uniform sensitivity
 
@@ -65,6 +101,12 @@ Each cell is mean Transformer MSE / mean Transformer NMSE. All preregistered gat
 | 10 | 25.851 / 0.60546 | 25.76 / 0.60337 | 26.921 / 0.61113 | 26.834 / 0.60925 |
 
 ## Released-config `bigaussian` metrics
+
+<!-- BEGIN GAUSSIAN -->
+
+**Extra run, not a paper claim.** The released configuration trains inputs and coefficients on N(0,1) instead of U(−1,1). On the same test protocol it stays accurate through σ=7 (MSE 0.024) and reaches 0.51 at σ=10. This points in the same direction as Table 7's finding that wider training support delays degradation. Both training distributions change, and Gaussian tails differ from widening a uniform range. It keeps σ=1 accurate (3.5e-05 versus Table 7's 0.01 and 0.13). The evaluated range ends at σ=10, so the result shows delayed degradation. Reproducing Table 1 requires replacing the released configuration with U(−1,1). Table 7 is paper-reported, not reproduced by us. [Paper Table 7](https://arxiv.org/html/2502.03503v4#A7.T7)
+
+<!-- END GAUSSIAN -->
 
 Each cell is mean Transformer MSE / mean Transformer NMSE on the same test protocol. The classical baselines are shared with the uniform arm because the evaluation draws are identical between arms within each sampling mode. [Paired JSON](table1/gaussian-paired.json) · [Unpaired JSON](table1/gaussian-unpaired.json)
 

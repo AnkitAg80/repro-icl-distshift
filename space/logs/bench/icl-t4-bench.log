@@ -1,0 +1,123 @@
+[{"stream_name":"stdout","time":0.994732689,"data":"Mon Dec  7 17:41:11 2026       \n"}
+,{"stream_name":"stdout","time":0.994798798,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":0.994805567,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":0.99481013,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":0.994813852,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":0.99481729,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":0.994820755,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":0.994824168,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.044556716,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.044585681,"data":"| N/A   59C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.04458962,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.044592312,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.04459492,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.044597745,"data":"| N/A   58C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.044600266,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.044602654,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.04536849,"data":"\n"}
+,{"stream_name":"stdout","time":1.04537999,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.045384547,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.045388412,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.045392455,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.045396637,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.047016321,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.0470303460000001,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":8.655846648,"data":"PyTorch 2.11.0+cu130, CUDA 13.0, GPUs ['Tesla T4', 'Tesla T4']\n"}
+,{"stream_name":"stdout","time":12.581331726,"data":"ICL code: /kaggle/input/datasets/ankitag681/icl-code\n"}
+,{"stream_name":"stdout","time":13.642670823,"data":"Collecting transformers==4.53.3\n"}
+,{"stream_name":"stdout","time":13.713992506,"data":"  Downloading transformers-4.53.3-py3-none-any.whl.metadata (40 kB)\n"}
+,{"stream_name":"stdout","time":13.8682183,"data":"Collecting munch\n"}
+,{"stream_name":"stdout","time":13.872991479,"data":"  Downloading munch-4.0.0-py2.py3-none-any.whl.metadata (5.9 kB)\n"}
+,{"stream_name":"stdout","time":13.891838323,"data":"Requirement already satisfied: filelock in /usr/local/lib/python3.13/dist-packages (from transformers==4.53.3) (4.2.4)\n"}
+,{"stream_name":"stdout","time":13.98095738,"data":"Collecting huggingface-hub\u003c1.0,\u003e=0.30.0 (from transformers==4.53.3)\n"}
+,{"stream_name":"stdout","time":13.985613989,"data":"  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)\n"}
+,{"stream_name":"stdout","time":14.018353653,"data":"Requirement already satisfied: numpy\u003e=1.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.53.3) (2.1.3)\n"}
+,{"stream_name":"stdout","time":14.018877096,"data":"Requirement already satisfied: packaging\u003e=20.0 in /usr/local/lib/python3.13/dist-packages (from transformers==4.53.3) (26.3)\n"}
+,{"stream_name":"stdout","time":14.019579231,"data":"Requirement already satisfied: pyyaml\u003e=5.1 in /usr/local/lib/python3.13/dist-packages (from transformers==4.53.3) (6.0.3)\n"}
+,{"stream_name":"stdout","time":14.020212396,"data":"Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from transformers==4.53.3) (2025.11.3)\n"}
+,{"stream_name":"stdout","time":14.020833619,"data":"Requirement already satisfied: requests in /usr/local/lib/python3.13/dist-packages (from transformers==4.53.3) (2.34.2)\n"}
+,{"stream_name":"stdout","time":14.304465167,"data":"Collecting tokenizers\u003c0.22,\u003e=0.21 (from transformers==4.53.3)\n"}
+,{"stream_name":"stdout","time":14.310582645,"data":"  Downloading tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)\n"}
+,{"stream_name":"stdout","time":14.328945174,"data":"Requirement already satisfied: safetensors\u003e=0.4.3 in /usr/local/lib/python3.13/dist-packages (from transformers==4.53.3) (0.8.0)\n"}
+,{"stream_name":"stdout","time":14.32970175,"data":"Requirement already satisfied: tqdm\u003e=4.27 in /usr/local/lib/python3.13/dist-packages (from transformers==4.53.3) (4.67.3)\n"}
+,{"stream_name":"stdout","time":14.332934648,"data":"Requirement already satisfied: fsspec\u003e=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub\u003c1.0,\u003e=0.30.0-\u003etransformers==4.53.3) (2025.12.0)\n"}
+,{"stream_name":"stdout","time":14.334010345,"data":"Requirement already satisfied: hf-xet\u003c2.0.0,\u003e=1.1.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub\u003c1.0,\u003e=0.30.0-\u003etransformers==4.53.3) (1.7.0)\n"}
+,{"stream_name":"stdout","time":14.334993922,"data":"Requirement already satisfied: typing-extensions\u003e=3.7.4.3 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub\u003c1.0,\u003e=0.30.0-\u003etransformers==4.53.3) (4.16.0)\n"}
+,{"stream_name":"stdout","time":14.36522017,"data":"Requirement already satisfied: charset_normalizer\u003c4,\u003e=2 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.53.3) (3.4.9)\n"}
+,{"stream_name":"stdout","time":14.366014144,"data":"Requirement already satisfied: idna\u003c4,\u003e=2.5 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.53.3) (3.20)\n"}
+,{"stream_name":"stdout","time":14.366904938,"data":"Requirement already satisfied: urllib3\u003c3,\u003e=1.26 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.53.3) (2.8.0)\n"}
+,{"stream_name":"stdout","time":14.367754604,"data":"Requirement already satisfied: certifi\u003e=2023.5.7 in /usr/local/lib/python3.13/dist-packages (from requests-\u003etransformers==4.53.3) (2026.10.23)\n"}
+,{"stream_name":"stdout","time":14.38110809,"data":"Downloading transformers-4.53.3-py3-none-any.whl (10.8 MB)\n"}
+,{"stream_name":"stdout","time":14.468900964,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 134.1 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":14.472728329,"data":"Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)\n"}
+,{"stream_name":"stdout","time":14.495566759999999,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 15.1 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":14.500955785,"data":"Downloading tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)\n"}
+,{"stream_name":"stdout","time":14.534745047,"data":"   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 92.4 MB/s  0:00:00\n"}
+,{"stream_name":"stdout","time":14.539314618,"data":"Downloading munch-4.0.0-py2.py3-none-any.whl (9.9 kB)\n"}
+,{"stream_name":"stdout","time":16.276189748,"data":"Installing collected packages: munch, huggingface-hub, tokenizers, transformers\n"}
+,{"stream_name":"stdout","time":16.294837592,"data":"  Attempting uninstall: huggingface-hub\n"}
+,{"stream_name":"stdout","time":16.324944101,"data":"    Found existing installation: huggingface_hub 1.33.0\n"}
+,{"stream_name":"stdout","time":16.344299294,"data":"    Uninstalling huggingface_hub-1.33.0:\n"}
+,{"stream_name":"stdout","time":16.494865293,"data":"      Successfully uninstalled huggingface_hub-1.33.0\n"}
+,{"stream_name":"stdout","time":16.833140741,"data":"  Attempting uninstall: tokenizers\n"}
+,{"stream_name":"stdout","time":16.855628857,"data":"    Found existing installation: tokenizers 0.23.3\n"}
+,{"stream_name":"stdout","time":16.864345097,"data":"    Uninstalling tokenizers-0.23.3:\n"}
+,{"stream_name":"stdout","time":16.925707546,"data":"      Successfully uninstalled tokenizers-0.23.3\n"}
+,{"stream_name":"stdout","time":17.00318579,"data":"  Attempting uninstall: transformers\n"}
+,{"stream_name":"stdout","time":17.025079096,"data":"    Found existing installation: transformers 5.20.2\n"}
+,{"stream_name":"stdout","time":17.466787986,"data":"    Uninstalling transformers-5.20.2:\n"}
+,{"stream_name":"stdout","time":19.543814678,"data":"      Successfully uninstalled transformers-5.20.2\n"}
+,{"stream_name":"stdout","time":26.655896162,"data":"\n"}
+,{"stream_name":"stderr","time":26.657159561,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":26.657181463,"data":"gradio-client 2.7.2 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.65718932,"data":"gradio 6.30.0 requires huggingface-hub\u003c3.0,\u003e=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.657192211999998,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.657194873999998,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":26.727524155,"data":"Successfully installed huggingface-hub-0.36.2 munch-4.0.0 tokenizers-0.21.4 transformers-4.53.3\n"}
+,{"stream_name":"stdout","time":56.380126883,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stdout","time":56.380164989,"data":"I0000 00:00:1796665326.778592      47 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":56.380183586,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stdout","time":56.380188717,"data":"I0000 00:00:1796665326.778716      46 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stdout","time":60.432820455,"data":"Running with: Munch({'test_run': True, 'training': Munch({'task_kwargs': Munch({'distribution': 'bigaussian', 'bias1': 0.0, 'bias2': 0.0, 'scale1': 1.0, 'scale2': 1.0}), 'data_kwargs': Munch({'bias1': 0.0, 'bias2': 0.0, 'scale1': 1.0, 'scale2': 1.0}), 'num_tasks': None, 'num_training_examples': None, 'batch_size': 64, 'learning_rate': 0.0001, 'train_steps': 60, 'save_every_steps': 1000, 'keep_every_steps': 100000, 'resume_id': None, 'curriculum': Munch({'polynomial_degree': Munch({'start': 1, 'end': 1, 'inc': 1, 'interval': 5000}), 'dims': Munch({'start': 1, 'end': 1, 'inc': 1, 'interval': 2000}), 'points': Munch({'start': 41, 'end': 41, 'inc': 2, 'interval': 2000})}), 'data': 'bigaussian', 'task': 'polynomial_regression'}), 'wandb': Munch({'project': 'in-context-training', 'entity': '', 'notes': '', 'name': '1d_standard64_12l_8ah_deg_1', 'log_every_steps': 10}), 'model': Munch({'family': 'gpt2', 'n_embd': 256, 'n_layer': 12, 'n_head': 8, 'n_dims': 1, 'n_positions': 256}), 'out_dir': 'models/polynomial_regression', 'seed': 42})\n"}
+,{"stream_name":"stdout","time":60.432853302,"data":"Running with: Munch({'test_run': True, 'training': Munch({'task_kwargs': Munch({'distribution': 'uniform', 'lower': -1.0, 'upper': 1.0}), 'data_kwargs': Munch({'lower': -1.0, 'upper': 1.0}), 'num_tasks': None, 'num_training_examples': None, 'batch_size': 64, 'learning_rate': 0.0001, 'train_steps': 60, 'save_every_steps': 1000, 'keep_every_steps': 100000, 'resume_id': None, 'curriculum': Munch({'polynomial_degree': Munch({'start': 1, 'end': 1, 'inc': 1, 'interval': 5000}), 'dims': Munch({'start': 1, 'end': 1, 'inc': 1, 'interval': 2000}), 'points': Munch({'start': 41, 'end': 41, 'inc': 2, 'interval': 2000})}), 'data': 'uniform', 'task': 'polynomial_regression'}), 'wandb': Munch({'project': 'in-context-training', 'entity': '', 'notes': '', 'name': '1d_standard256_12l_8ah_deg_1_uniform', 'log_every_steps': 10}), 'model': Munch({'family': 'gpt2', 'n_embd': 256, 'n_layer': 12, 'n_head': 8, 'n_dims': 1, 'n_positions': 256}), 'out_dir': 'models/polynomial_regression', 'seed': 42})\n"}
+,{"stream_name":"stdout","time":61.213926455,"data":"\n"}
+,{"stream_name":"stdout","time":61.218065778,"data":"\n"}
+,{"stream_name":"stdout","time":62.965010711,"data":"  0%|          | 0/60 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":62.965048753,"data":"  0%|          | 0/60 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":63.965248156,"data":"loss 0.625448:   2%|▏         | 1/60 [00:01\u003c01:43,  1.75s/it]\n"}
+,{"stream_name":"stdout","time":64.103408344,"data":"loss 2.28969:   2%|▏         | 1/60 [00:01\u003c01:43,  1.75s/it]\n"}
+,{"stream_name":"stdout","time":65.084093788,"data":"loss 0.285893:  12%|█▏        | 7/60 [00:02\u003c00:17,  3.01it/s]\n"}
+,{"stream_name":"stdout","time":65.216816004,"data":"loss 1.44267:  13%|█▎        | 8/60 [00:02\u003c00:15,  3.26it/s]\n"}
+,{"stream_name":"stdout","time":66.203787403,"data":"loss 0.240668:  23%|██▎       | 14/60 [00:03\u003c00:10,  4.37it/s]\n"}
+,{"stream_name":"stdout","time":66.336452016,"data":"loss 1.68128:  25%|██▌       | 15/60 [00:03\u003c00:10,  4.48it/s]\n"}
+,{"stream_name":"stdout","time":67.325349882,"data":"loss 0.225339:  35%|███▌      | 21/60 [00:04\u003c00:07,  5.07it/s]\n"}
+,{"stream_name":"stdout","time":67.452953548,"data":"loss 0.970124:  37%|███▋      | 22/60 [00:05\u003c00:07,  5.13it/s]\n"}
+,{"stream_name":"stdout","time":68.452984247,"data":"loss 0.194569:  47%|████▋     | 28/60 [00:06\u003c00:05,  5.48it/s]\n"}
+,{"stream_name":"stdout","time":68.57384748,"data":"loss 1.23654:  48%|████▊     | 29/60 [00:06\u003c00:05,  5.52it/s] \n"}
+,{"stream_name":"stdout","time":69.586815088,"data":"loss 0.160728:  58%|█████▊    | 35/60 [00:07\u003c00:04,  5.72it/s]\n"}
+,{"stream_name":"stdout","time":69.701268908,"data":"loss 1.60679:  60%|██████    | 36/60 [00:07\u003c00:04,  5.76it/s]\n"}
+,{"stream_name":"stdout","time":70.722436511,"data":"loss 0.201199:  70%|███████   | 42/60 [00:08\u003c00:03,  5.87it/s]\n"}
+,{"stream_name":"stdout","time":70.831088049,"data":"loss 1.31609:  72%|███████▏  | 43/60 [00:08\u003c00:02,  5.90it/s]\n"}
+,{"stream_name":"stdout","time":71.859450887,"data":"loss 0.218824:  82%|████████▏ | 49/60 [00:09\u003c00:01,  5.96it/s]\n"}
+,{"stream_name":"stdout","time":71.961851487,"data":"loss 1.17418:  83%|████████▎ | 50/60 [00:09\u003c00:01,  6.00it/s]\n"}
+,{"stream_name":"stdout","time":72.445690137,"data":"loss 1.03003:  95%|█████████▌| 57/60 [00:10\u003c00:00,  6.06it/s]\n"}
+,{"stream_name":"stdout","time":72.445715777,"data":"loss 1.222: 100%|██████████| 60/60 [00:11\u003c00:00,  5.34it/s]  \n"}
+,{"stream_name":"stdout","time":72.445720585,"data":"Last training loss: 1.22200012\n"}
+,{"stream_name":"stdout","time":72.445724235,"data":"Benchmark: 50 steps in 8.024s, 6.231 steps/s\n"}
+,{"stream_name":"stdout","time":72.445727931,"data":"Projected training time at measured rate: 22.29 h for 500,001 updates\n"}
+,{"stream_name":"stdout","time":72.44627871,"data":"Peak CUDA memory: 1960.1 MiB allocated, 2256.0 MiB reserved\n"}
+,{"stream_name":"stdout","time":72.50908428299999,"data":"loss 0.153707:  93%|█████████▎| 56/60 [00:10\u003c00:00,  6.02it/s]\n"}
+,{"stream_name":"stdout","time":72.509105148,"data":"loss 0.167318: 100%|██████████| 60/60 [00:11\u003c00:00,  5.31it/s]\n"}
+,{"stream_name":"stdout","time":72.509189162,"data":"Last training loss: 0.167318478\n"}
+,{"stream_name":"stdout","time":72.50919644,"data":"Benchmark: 50 steps in 8.066s, 6.199 steps/s\n"}
+,{"stream_name":"stdout","time":72.50920036,"data":"Projected training time at measured rate: 22.40 h for 500,000 updates\n"}
+,{"stream_name":"stdout","time":72.509856576,"data":"Peak CUDA memory: 1960.1 MiB allocated, 2256.0 MiB reserved\n"}
+,{"stream_name":"stdout","time":75.060708625,"data":"uniform: 6.199 steps/s, 22.41 h for 500,000 updates\n"}
+,{"stream_name":"stdout","time":75.06084009,"data":"gaussian: 6.231 steps/s, 22.29 h for 500,000 updates\n"}
+,{"stream_name":"stderr","time":77.022435218,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":77.022466949,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":77.22913207,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":77.229157003,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":78.005278494,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":78.519251179,"data":"[NbConvertApp] Writing 306101 bytes to __results__.html\n"}
+]

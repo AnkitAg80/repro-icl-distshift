@@ -1,0 +1,10 @@
+{
+  "reports": {
+    "Antigravity / Gemini": "icl_ckpt3_agy.md",
+    "lj-claude / Claude": "icl_ckpt3_claude.md",
+    "Grok / xAI": "icl_ckpt3_grok.md"
+  },
+  "uniform_continuity": [0, 231036, 455079, 500000],
+  "gpu_recheck_seed": 42,
+  "gpu_recheck_max_relative_difference": 0
+}

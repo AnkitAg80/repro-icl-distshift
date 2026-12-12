@@ -1,0 +1,9 @@
+inherit:
+    - polynomial_regression.yaml
+training:
+    data: uniform
+    data_kwargs: {lower: -1.0, upper: 1.0}
+    task_kwargs: {distribution: uniform, lower: -1.0, upper: 1.0}
+    train_steps: 500000
+wandb:
+    name: 1d_standard256_12l_8ah_deg_1_uniform

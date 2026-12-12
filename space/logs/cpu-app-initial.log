@@ -1,0 +1,11 @@
+Gradio 6.33.0: GET / returned 200.
+rtk : CPU model setup 43.82s, evaluation 6.35s
+At line:2 char:32
++ ... NG='utf-8'; rtk proxy .venv\Scripts\python.exe -B -u .ckpt1/smoke_ckp ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (CPU model setup 43.82s, evaluation 6.35s:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Seed 42 · 2 functions × 4 prompts · 41 points · 50.17 seconds.
+Quick API wall time: 55.42 s.
+Closing server running on port: 56676

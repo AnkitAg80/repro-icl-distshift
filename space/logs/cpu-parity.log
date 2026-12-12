@@ -1,0 +1,2 @@
+NumPy/PyTorch parity at every evaluated scale, max absolute difference 2.5033951e-06
+Causal check: changing labels at or after position 2 leaves queries through position 2 unchanged.
