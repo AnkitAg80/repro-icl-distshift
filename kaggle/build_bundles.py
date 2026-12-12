@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -9,6 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 REPO = Path(__file__).resolve().parents[1]
+OWNER = os.environ.get("KAGGLE_USERNAME", "your-kaggle-username")  # Kaggle account that owns the uploads
 ROOT_FILES = {"LICENSE", "README.md", "environment.yml", "readme_ckpt1.md", "requirements-ckpt1.txt"}
 
 
@@ -32,7 +34,7 @@ def build(destination):
             shutil.copy2(REPO / relative, copied)
             packed.write(copied, relative.as_posix())
     write_json(code / "dataset-metadata.json", {
-        "title": "icl-code", "id": "ankitag681/icl-code", "licenses": [{"name": "other"}],
+        "title": "icl-code", "id": f"{OWNER}/icl-code", "licenses": [{"name": "other"}],
     })
 
     runtime = (REPO / "kaggle/entry_runtime.py").read_text(encoding="utf-8")
@@ -43,9 +45,9 @@ def build(destination):
         entry = runtime + "\n\n" + wrapper.removeprefix("from entry_runtime import main\n").lstrip()
         (bundle / "entry.py").write_text(entry, encoding="utf-8")
         write_json(bundle / "kernel-metadata.json", {
-            "id": f"ankitag681/{slug}", "title": slug, "code_file": "entry.py", "language": "python",
+            "id": f"{OWNER}/{slug}", "title": slug, "code_file": "entry.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "dataset_sources": ["ankitag681/icl-code"], "machine_shape": "NvidiaTeslaT4",
+            "dataset_sources": [f"{OWNER}/icl-code"], "machine_shape": "NvidiaTeslaT4",
         })
 
 

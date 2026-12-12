@@ -29,7 +29,7 @@ def find_code(inputs, scratch):
             if (code / "kaggle/run_train.py").is_file() and (code / "src/train.py").is_file():
                 return code
             raise RuntimeError(f"Invalid ICL code archive: {archive}")
-    raise FileNotFoundError(f"Attach ankitag681/icl-code under {inputs}")
+    raise FileNotFoundError(f"Attach your icl-code dataset under {inputs}")
 
 
 def ensure_requirements():
