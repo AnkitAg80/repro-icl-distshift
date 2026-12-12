@@ -94,7 +94,7 @@ The seed-42 paired GPU re-run was bit-identical across all stored metrics, metho
 
 ## Reproduce
 
-Install the Python 3.11 environment from [requirements.txt](requirements.txt). When using Git, run `git lfs pull` to fetch the model files.
+For the app and the CPU quick mode, install the Python 3.11 environment from [requirements.txt](requirements.txt). The quick mode runs the committed weights through a NumPy forward pass, so it needs no torch. For full mode (training and GPU evaluation), install [repro/requirements-full.txt](repro/requirements-full.txt) instead. It pins CUDA torch (2.7.1+cu128, as used for our evaluation) and `transformers==4.53.3`, which cannot share an environment with Gradio 6 because of their `huggingface-hub` ranges. When using Git, run `git lfs pull` to fetch the model files.
 
 ```bash
 python app.py
