@@ -23,7 +23,7 @@
 ,{"stream_name":"stdout","time":1.047016321,"data":"|  No running processes found                                                             |\n"}
 ,{"stream_name":"stdout","time":1.0470303460000001,"data":"+-----------------------------------------------------------------------------------------+\n"}
 ,{"stream_name":"stdout","time":8.655846648,"data":"PyTorch 2.11.0+cu130, CUDA 13.0, GPUs ['Tesla T4', 'Tesla T4']\n"}
-,{"stream_name":"stdout","time":12.581331726,"data":"ICL code: /kaggle/input/datasets/ankitag681/icl-code\n"}
+,{"stream_name":"stdout","time":12.581331726,"data":"ICL code: /kaggle/input/datasets/<kaggle-account-B>/icl-code\n"}
 ,{"stream_name":"stdout","time":13.642670823,"data":"Collecting transformers==4.53.3\n"}
 ,{"stream_name":"stdout","time":13.713992506,"data":"  Downloading transformers-4.53.3-py3-none-any.whl.metadata (40 kB)\n"}
 ,{"stream_name":"stdout","time":13.8682183,"data":"Collecting munch\n"}

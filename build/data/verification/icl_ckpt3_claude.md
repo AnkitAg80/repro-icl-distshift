@@ -335,7 +335,7 @@ The GPU was idle (`nvidia-smi`: 9 MiB / 4096 MiB used, 0% utilisation). This was
 **Command** (from `repos/icl`, Codex's `.venv`: torch 2.7.1+cu128, CUDA 12.8, transformers 4.53.3, NVIDIA GeForce RTX 3050 Laptop GPU; `PYTHONDONTWRITEBYTECODE=1`, output to a temp file):
 
 ```
-.venv/Scripts/python.exe src/eval_table1.py C:/Users/ankit/Downloads/neurips/kaggle_out/icl_train_s3/uniform \
+.venv/Scripts/python.exe src/eval_table1.py <HOME>/Downloads/neurips/kaggle_out/icl_train_s3/uniform \
   --device cuda --functions 100 --prompts 64 --points 41 --seeds 42 --batch-size 64 > %TEMP%/icl_c8/seed42.json
 ```
 

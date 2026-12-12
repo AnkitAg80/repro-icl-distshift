@@ -1,7 +1,7 @@
 # Independent Adversarial Verification: ICL (`arXiv:2502.03503v4`) Checkpoint 3
 
 - **Checker:** `antigravity` (read-only audit; CPU-only recomputation from raw JSONs, training logs, and checkpoints; zero GPU usage; no edits outside this file).
-- **Evidence audited:** `C:\Users\ankit\Downloads\neurips\icl.pdf` (pp. 1–32, full text + Appendices A–O), `repos/icl/notes/preregistration.md` (`b6cb870`), `repos/icl/notes/ckpt3_report.md` (`0fccbfd`), `paper_debate/verify/{icl_paper_agy,icl_prereg_grok}.md`, `repos/icl/src/{eval_table1,train,models,tasks,samplers,curriculum,eval}.py`, `kaggle_out/icl_train_s{1,2,3}/{uniform,gaussian}/{config.yaml,train.log,state.pt}`, `kaggle_out/icl_train_s3/gaussian/model_500000.pt`, `kaggle_out/icl_train_s{1,2,3}/icl-train*.log`, and `repos/icl/notes/table1/{uniform,gaussian}-{paired,unpaired}.{json,log}` plus `{checkpoints,training-loss}.log`.
+- **Evidence audited:** `<HOME>\Downloads\neurips\icl.pdf` (pp. 1–32, full text + Appendices A–O), `repos/icl/notes/preregistration.md` (`b6cb870`), `repos/icl/notes/ckpt3_report.md` (`0fccbfd`), `paper_debate/verify/{icl_paper_agy,icl_prereg_grok}.md`, `repos/icl/src/{eval_table1,train,models,tasks,samplers,curriculum,eval}.py`, `kaggle_out/icl_train_s{1,2,3}/{uniform,gaussian}/{config.yaml,train.log,state.pt}`, `kaggle_out/icl_train_s3/gaussian/model_500000.pt`, `kaggle_out/icl_train_s{1,2,3}/icl-train*.log`, and `repos/icl/notes/table1/{uniform,gaussian}-{paired,unpaired}.{json,log}` plus `{checkpoints,training-loss}.log`.
 
 ## Summary Verdict Table
 
@@ -50,7 +50,7 @@ Independently loaded all six `state.pt` files (`icl_train_s{1,2,3}/{uniform,gaus
 - **Uniform arm (`train_steps = 500,000`, steps `0..499,999`) — zero steps lost or repeated:**
   - **S1 (`icl_train_s1/uniform`):** `train_step=231035`, all Adam `opt_steps=[231036]`, `train.log` SHA-256 `5b562e6c80a588ff76742e2822bd30c57e832a3e357fda2c8c04ba88cc6a557a` (exact match to `training-loss.log:5`), `36,609` tqdm samples (`1..231036/500000`), ended with `Session budget reached after 231036 updates. Saved /kaggle/working/uniform/state.pt`.
   - **S2 (`icl_train_s2/uniform`):** Printed `Resuming at step 231036` (`train.py:84` sets `starting_step = train_step + 1 = 231036`; curriculum replayed `231,036` times → `n_points = 41`). `train_step=455078`, all Adam `opt_steps=[455079]`, `train.log` SHA-256 `b3fa588cd1a322756f0fef349affc53a980a8a5356ce85736a3fcef6cb8c79aa` (exact match to `training-loss.log:6`), `37,341` tqdm samples (`1..224043/268964`, where `231036 + 224043 = 455079` and `231036 + 268964 = 500000`), ended with `Session budget reached after 455079 updates`.
-  - **S3 (`icl_train_s3/uniform`):** Resumed from `/kaggle/input/datasets/ankitag9818/icl-s2-state/uniform` (`icl-train-s3.log:77`), printed `Resuming at step 455079`. Ran `44,921/44,921` updates (`455079 + 44921 = 500000`), finished with `Last training loss: 0.0173093472`. `train_step=499999`, all Adam `opt_steps=[500000]`, `train.log` SHA-256 `75e2c60463b2dabb177916b2bf4ede2936b1b3b21e36547029835d9b0c08073e` (exact match to `training-loss.log:7`).
+  - **S3 (`icl_train_s3/uniform`):** Resumed from `/kaggle/input/datasets/<kaggle-account-A>/icl-s2-state/uniform` (`icl-train-s3.log:77`), printed `Resuming at step 455079`. Ran `44,921/44,921` updates (`455079 + 44921 = 500000`), finished with `Last training loss: 0.0173093472`. `train_step=499999`, all Adam `opt_steps=[500000]`, `train.log` SHA-256 `75e2c60463b2dabb177916b2bf4ede2936b1b3b21e36547029835d9b0c08073e` (exact match to `training-loss.log:7`).
   - **Evaluated weights are the final ones:** Recomputed SHA-256 of `icl_train_s3/uniform/state.pt` = `1b84115ea29bed94153fa60ad4b7b339ecf80419ef397975df3c18928657816a` (exact match to `checkpoints.log:2`). Both `uniform-paired.log:2` and `uniform-unpaired.log:2` ran `src/eval_table1.py` on `kaggle_out/icl_train_s3/uniform` (where `src/eval.py:26` loads `state.pt`).
   - **Loss continuity & Bayes-floor convergence:** All 11 window means/medians in `training-loss.log:10–20` reproduced to 8 decimal places. Direct ±2,000-step boundary checks show zero discontinuity:
     - S1→S2 (`231,036`): `[-2k, 0]` mean `0.014579` ($n=335$) → `(0, +2k]` mean `0.014687` ($n=333$).
@@ -85,7 +85,7 @@ Recomputed every aggregate directly from `per_seed` (5 seeds `{42, 123, 456, 789
 
 ### C4. Paper numbers quoted correctly — **CONFIRMED**
 
-Verified every paper number in `ckpt3_report.md` against the rendered pages of `C:\Users\ankit\Downloads\neurips\icl.pdf`:
+Verified every paper number in `ckpt3_report.md` against the rendered pages of `<HOME>\Downloads\neurips\icl.pdf`:
 
 - **Table 1 (`icl.pdf` p. 4, Sec. 3) vs. `ckpt3_report.md:33, 36, 38, 40`:**
   - Transformer: `9×10⁻⁶, 0.04, 0.62, 4.29, 10.36, 27.06` — **exact match** (`ckpt3_report.md:33`).

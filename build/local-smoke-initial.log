@@ -8,7 +8,7 @@ At line:2 char:32
     + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-  File "C:\Users\ankit\Downloads\neurips\repos\icl\.ckpt1\smoke_ckpt4_final.py", line 60, in <module>
+  File "<HOME>\Downloads\neurips\repos\icl\.ckpt1\smoke_ckpt4_final.py", line 60, in <module>
     assert seconds < 5, seconds
            ^^^^^^^^^^^
 AssertionError: 10.495902199996635

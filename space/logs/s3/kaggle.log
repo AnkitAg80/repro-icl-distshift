@@ -23,7 +23,7 @@
 ,{"stream_name":"stdout","time":0.989935952,"data":"|  No running processes found                                                             |\n"}
 ,{"stream_name":"stdout","time":0.990040852,"data":"+-----------------------------------------------------------------------------------------+\n"}
 ,{"stream_name":"stdout","time":8.301222216,"data":"PyTorch 2.11.0+cu130, CUDA 13.0, GPUs ['Tesla T4', 'Tesla T4']\n"}
-,{"stream_name":"stdout","time":11.620355887,"data":"ICL code: /kaggle/input/datasets/ankitag9818/icl-code\n"}
+,{"stream_name":"stdout","time":11.620355887,"data":"ICL code: /kaggle/input/datasets/<kaggle-account-A>/icl-code\n"}
 ,{"stream_name":"stdout","time":12.64526748,"data":"Collecting transformers==4.53.3\n"}
 ,{"stream_name":"stdout","time":12.800615082,"data":"  Downloading transformers-4.53.3-py3-none-any.whl.metadata (40 kB)\n"}
 ,{"stream_name":"stdout","time":12.969633824,"data":"Collecting munch\n"}
@@ -74,8 +74,8 @@
 ,{"stream_name":"stderr","time":25.494797098,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
 ,{"stream_name":"stderr","time":25.49480311,"data":"diffusers 0.42.0 requires huggingface-hub\u003c3.0,\u003e=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.\n"}
 ,{"stream_name":"stdout","time":25.564968775,"data":"Successfully installed huggingface-hub-0.36.2 munch-4.0.0 tokenizers-0.21.4 transformers-4.53.3\n"}
-,{"stream_name":"stdout","time":26.873867007,"data":"uniform: resume from /kaggle/input/datasets/ankitag9818/icl-s2-state/uniform\n"}
-,{"stream_name":"stdout","time":27.75763094,"data":"gaussian: resume from /kaggle/input/datasets/ankitag9818/icl-s2-state/gaussian\n"}
+,{"stream_name":"stdout","time":26.873867007,"data":"uniform: resume from /kaggle/input/datasets/<kaggle-account-A>/icl-s2-state/uniform\n"}
+,{"stream_name":"stdout","time":27.75763094,"data":"gaussian: resume from /kaggle/input/datasets/<kaggle-account-A>/icl-s2-state/gaussian\n"}
 ,{"stream_name":"stdout","time":57.011503474,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
 ,{"stream_name":"stdout","time":57.011534795,"data":"I0000 00:00:1796762999.172360      47 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
 ,{"stream_name":"stdout","time":57.011539093,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
